@@ -12,6 +12,7 @@
             --text-muted: #64748b;
             --primary: #0284c7;
             --primary-hover: #0369a1;
+            --danger: #ef4444;
             --border-color: #e2e8f0;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
@@ -27,166 +28,84 @@
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: 0.3s; }
 
         header {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
             padding: 1rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
             box-shadow: var(--shadow);
         }
 
-        .logo {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        .controls {
-            display: flex;
-            gap: 10px;
-        }
+        .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+        .controls { display: flex; gap: 8px; }
 
         button.toggle-btn {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
+            background-color: var(--bg-color); color: var(--text-color);
+            border: 1px solid var(--border-color); padding: 7px 12px;
+            border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
         }
 
-        button.toggle-btn:active {
-            transform: scale(0.95);
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem 5%;
-        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 5%; }
 
         .hero {
-            text-align: center;
-            padding: 3rem 1rem;
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
+            text-align: center; padding: 3rem 1rem; background: var(--card-bg);
+            border-radius: 12px; border: 1px solid var(--border-color);
+            margin-bottom: 2rem; box-shadow: var(--shadow);
         }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
-
-        .hero p.subtitle {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .hero p.subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; }
 
         .btn-primary {
-            display: inline-block;
-            background-color: var(--primary);
-            color: #ffffff;
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
+            display: inline-block; background-color: var(--primary); color: #fff;
+            padding: 10px 24px; border-radius: 8px; text-decoration: none;
+            font-weight: bold; border: none; cursor: pointer;
         }
 
-        section {
-            margin-bottom: 2.5rem;
-        }
-
+        section { margin-bottom: 2.5rem; }
         h2.section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--primary);
-            display: inline-block;
+            font-size: 1.5rem; margin-bottom: 1rem; padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--primary); display: inline-block;
         }
 
         .card {
-            background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow);
-            margin-bottom: 1rem;
+            background-color: var(--card-bg); padding: 1.5rem; border-radius: 10px;
+            border: 1px solid var(--border-color); box-shadow: var(--shadow); margin-bottom: 1rem;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .project-card h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+        .project-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .project-link { display: inline-block; margin-top: 10px; color: var(--primary); font-weight: 600; text-decoration: none; }
 
         .skill-tag {
-            display: inline-block;
-            background-color: var(--bg-color);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin: 5px 5px 5px 0;
-            font-size: 0.9rem;
-            font-weight: 500;
+            display: inline-block; background-color: var(--bg-color); border: 1px solid var(--primary);
+            color: var(--primary); padding: 6px 14px; border-radius: 20px;
+            margin: 5px 5px 5px 0; font-size: 0.9rem; font-weight: 500;
         }
 
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 0.8rem;
-            font-size: 1.05rem;
-        }
+        .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; font-size: 1.05rem; }
+        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 500; }
 
-        .contact-item a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
+        /* Admin Dashboard Styles */
+        #adminDashboard { display: none; border: 2px solid var(--primary); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border-radius: 6px;
+            border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);
+        }
+        .btn-danger {
+            background-color: var(--danger); color: #fff; border: none;
+            padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-size: 0.8rem;
         }
 
         footer {
-            text-align: center;
-            padding: 1.5rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            margin-top: 2rem;
-            font-size: 0.9rem;
+            text-align: center; padding: 1.5rem; color: var(--text-muted);
+            border-top: 1px solid var(--border-color); margin-top: 2rem; font-size: 0.9rem;
         }
 
         .lang-en { display: none; }
@@ -207,6 +126,37 @@
     </header>
 
     <div class="container">
+        <!-- Admin Dashboard (Hidden by default) -->
+        <section id="adminDashboard" class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2 style="color:var(--primary);">🛠️ Admin Dashboard (ዳሽቦርድ)</h2>
+                <button type="button" class="toggle-btn" onclick="logoutAdmin()">ዝጋ (Logout)</button>
+            </div>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label>የፕሮጀክቱ ስም (በአማርኛ):</label>
+                    <input type="text" id="titleAm" required placeholder="ምሳሌ፡ የትምህርት ቤት ሲስተም">
+                </div>
+                <div class="form-group">
+                    <label>Project Title (English):</label>
+                    <input type="text" id="titleEn" required placeholder="e.g., School Management System">
+                </div>
+                <div class="form-group">
+                    <label>መግለጫ (በአማርኛ):</label>
+                    <textarea id="descAm" rows="2" required placeholder="ስለ ፕሮጀክቱ አጭር መግለጫ..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Description (English):</label>
+                    <textarea id="descEn" rows="2" required placeholder="Short description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>የፕሮጀክቱ ሊንክ (Project URL - አማራጭ):</label>
+                    <input type="url" id="projLink" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn-primary">+ ፕሮጀክት ጨምር (Save Project)</button>
+            </form>
+        </section>
+
         <div class="hero">
             <h1>
                 <span class="lang-am">ዮሐንስ ሞሴ</span>
@@ -242,34 +192,7 @@
                 <span class="lang-am">የሰራኋቸው ፕሮጀክቶች</span>
                 <span class="lang-en">Featured Projects</span>
             </h2>
-            <div class="grid">
-                <div class="card project-card">
-                    <h3>
-                        <span class="lang-am">የተማሪዎች ቁጥጥር እና ውጤት ሲስተም</span>
-                        <span class="lang-en">Smart School Attendance & SMS System</span>
-                    </h3>
-                    <p class="lang-am">የተማሪዎችን የዕለት ተዕለት መገኘት እና የፈተና ውጤት በቀጥታ ለወላጆች በ SMS መልዕክት የሚልክ ዘመናዊ ሲስተም።</p>
-                    <p class="lang-en">An automated system that tracks student attendance and exam grades, sending instant SMS updates to parents.</p>
-                </div>
-
-                <div class="card project-card">
-                    <h3>
-                        <span class="lang-am">የመምሪያ ዲጂታል ፖርታል</span>
-                        <span class="lang-en">Education Office Digital Portal</span>
-                    </h3>
-                    <p class="lang-am">ለትምህርት መምሪያዎች መረጃን በዲጂታል መንገድ ለማደራጀት እና ሪፖርቶችን በፍጥነት ለመለዋወጥ የተዘጋጀ ድረ-ገጽ።</p>
-                    <p class="lang-en">A centralized web portal designed for education offices to manage data digitally and streamline reporting.</p>
-                </div>
-
-                <div class="card project-card">
-                    <h3>
-                        <span class="lang-am">የሞባይል አፕሊኬሽኖች</span>
-                        <span class="lang-en">Android Mobile Applications</span>
-                    </h3>
-                    <p class="lang-am">ለተለያዩ አገልግሎቶች የሚውሉ ፈጣን እና ለአጠቃቀም ቀላል የሆኑ የአንድሮይድ ሞባይል አፕሊኬሽኖች።</p>
-                    <p class="lang-en">Fast, user-friendly Android mobile applications built for various community and business needs.</p>
-                </div>
-            </div>
+            <div class="grid" id="projectsGrid"></div>
         </section>
 
         <section id="skills">
@@ -293,5 +216,4 @@
                 <span class="lang-en">Contact Information</span>
             </h2>
             <div class="card">
-                <div class="contact-item">
-                    <span>📞</span>
+                <div class="contact-item"><span>📞</span><a href="tel:+251921175244">0921175244</a></div>
