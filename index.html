@@ -35,6 +35,10 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
@@ -69,16 +73,15 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             border: 1px solid var(--border-color);
-            padding: 6px 12px;
+            padding: 8px 14px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.9rem;
         }
 
-        button.toggle-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+        button.toggle-btn:active {
+            transform: scale(0.95);
         }
 
         .container {
@@ -117,10 +120,6 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
         }
 
         section {
@@ -202,8 +201,8 @@
     <header>
         <div class="logo">YM.</div>
         <div class="controls">
-            <button class="toggle-btn" onclick="toggleLanguage()" id="langBtn">English</button>
-            <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+            <button type="button" class="toggle-btn" id="langBtn">English</button>
+            <button type="button" class="toggle-btn" id="themeBtn">🌙 Dark</button>
         </div>
     </header>
 
@@ -294,3 +293,5 @@
                 <span class="lang-en">Contact Information</span>
             </h2>
             <div class="card">
+                <div class="contact-item">
+                    <span>📞</span>
