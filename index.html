@@ -1,219 +1,113 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yohannes Mosse | ዮሐንስ ሞሴ - Portfolio</title>
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --text-muted: #64748b;
-            --primary: #0284c7;
-            --primary-hover: #0369a1;
-            --danger: #ef4444;
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f1f5f9;
-            --text-muted: #94a3b8;
-            --primary: #38bdf8;
-            --primary-hover: #0284c7;
-            --border-color: #334155;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: 0.3s; }
-
-        header {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 5%;
-            position: sticky; top: 0; z-index: 100;
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: var(--shadow);
-        }
-
-        .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
-        .controls { display: flex; gap: 8px; }
-
-        button.toggle-btn {
-            background-color: var(--bg-color); color: var(--text-color);
-            border: 1px solid var(--border-color); padding: 7px 12px;
-            border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-        }
-
-        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 5%; }
-
-        .hero {
-            text-align: center; padding: 3rem 1rem; background: var(--card-bg);
-            border-radius: 12px; border: 1px solid var(--border-color);
-            margin-bottom: 2rem; box-shadow: var(--shadow);
-        }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--primary); }
-        .hero p.subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-
-        .btn-primary {
-            display: inline-block; background-color: var(--primary); color: #fff;
-            padding: 10px 24px; border-radius: 8px; text-decoration: none;
-            font-weight: bold; border: none; cursor: pointer;
-        }
-
-        section { margin-bottom: 2.5rem; }
-        h2.section-title {
-            font-size: 1.5rem; margin-bottom: 1rem; padding-bottom: 0.4rem;
-            border-bottom: 2px solid var(--primary); display: inline-block;
-        }
-
-        .card {
-            background-color: var(--card-bg); padding: 1.5rem; border-radius: 10px;
-            border: 1px solid var(--border-color); box-shadow: var(--shadow); margin-bottom: 1rem;
-        }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-        .project-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
-        .project-link { display: inline-block; margin-top: 10px; color: var(--primary); font-weight: 600; text-decoration: none; }
-
-        .skill-tag {
-            display: inline-block; background-color: var(--bg-color); border: 1px solid var(--primary);
-            color: var(--primary); padding: 6px 14px; border-radius: 20px;
-            margin: 5px 5px 5px 0; font-size: 0.9rem; font-weight: 500;
-        }
-
-        .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; font-size: 1.05rem; }
-        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 500; }
-
-        /* Admin Dashboard Styles */
-        #adminDashboard { display: none; border: 2px solid var(--primary); }
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 10px; border-radius: 6px;
-            border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);
-        }
-        .btn-danger {
-            background-color: var(--danger); color: #fff; border: none;
-            padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-size: 0.8rem;
-        }
-
-        footer {
-            text-align: center; padding: 1.5rem; color: var(--text-muted);
-            border-top: 1px solid var(--border-color); margin-top: 2rem; font-size: 0.9rem;
-        }
-
-        .lang-en { display: none; }
-        body.english .lang-am { display: none; }
-        body.english .lang-en { display: block; }
-        body.english span.lang-en { display: inline; }
-        span.lang-am { display: inline; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yohannes Mosse - Portfolio</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--txt:#1e293b;--mut:#64748b;--pri:#0284c7;--brd:#e2e8f0}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--txt:#f1f5f9;--mut:#94a3b8;--pri:#38bdf8;--brd:#334155}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--brd);padding:15px 5%;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.3rem;font-weight:bold;color:var(--pri)}
+button{background:var(--bg);color:var(--txt);border:1px solid var(--brd);padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn-p{background:var(--pri);color:#fff;border:none;padding:10px 20px;border-radius:8px;text-decoration:none;display:inline-block}
+.btn-d{background:#ef4444;color:#fff;border:none;padding:5px 10px;margin-top:8px;font-size:.8rem}
+.container{max-width:900px;margin:auto;padding:20px 5%}
+.card{background:var(--card);padding:20px;border-radius:10px;border:1px solid var(--brd);margin-bottom:15px}
+.hero{text-align:center;padding:30px 15px}
+.hero h1{color:var(--pri);margin-bottom:5px}
+h2{font-size:1.3rem;margin:20px 0 10px;border-bottom:2px solid var(--pri);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.tag{display:inline-block;border:1px solid var(--pri);color:var(--pri);padding:4px 12px;border-radius:15px;margin:4px;font-size:.85rem}
+input,textarea{width:100%;padding:9px;margin:5px 0 12px;border:1px solid var(--brd);border-radius:6px;background:var(--bg);color:var(--txt)}
+.en{display:none} body.eng .am{display:none} body.eng .en{display:block} body.eng span.en{display:inline} span.am{display:inline}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">YM.</div>
-        <div class="controls">
-            <button type="button" class="toggle-btn" id="langBtn">English</button>
-            <button type="button" class="toggle-btn" id="themeBtn">🌙 Dark</button>
-        </div>
-    </header>
+<header>
+  <div class="logo">YM.</div>
+  <div>
+    <button onclick="tLang()" id="lBtn">English</button>
+    <button onclick="tTheme()" id="tBtn">🌙 Dark</button>
+  </div>
+</header>
 
-    <div class="container">
-        <!-- Admin Dashboard (Hidden by default) -->
-        <section id="adminDashboard" class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <h2 style="color:var(--primary);">🛠️ Admin Dashboard (ዳሽቦርድ)</h2>
-                <button type="button" class="toggle-btn" onclick="logoutAdmin()">ዝጋ (Logout)</button>
-            </div>
-            <form id="projectForm">
-                <div class="form-group">
-                    <label>የፕሮጀክቱ ስም (በአማርኛ):</label>
-                    <input type="text" id="titleAm" required placeholder="ምሳሌ፡ የትምህርት ቤት ሲስተም">
-                </div>
-                <div class="form-group">
-                    <label>Project Title (English):</label>
-                    <input type="text" id="titleEn" required placeholder="e.g., School Management System">
-                </div>
-                <div class="form-group">
-                    <label>መግለጫ (በአማርኛ):</label>
-                    <textarea id="descAm" rows="2" required placeholder="ስለ ፕሮጀክቱ አጭር መግለጫ..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Description (English):</label>
-                    <textarea id="descEn" rows="2" required placeholder="Short description..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>የፕሮጀክቱ ሊንክ (Project URL - አማራጭ):</label>
-                    <input type="url" id="projLink" placeholder="https://...">
-                </div>
-                <button type="submit" class="btn-primary">+ ፕሮጀክት ጨምር (Save Project)</button>
-            </form>
-        </section>
+<div class="container">
+  <div id="dash" class="card" style="display:none;border:2px solid var(--pri)">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+      <strong style="color:var(--pri)">🛠️ Admin Dashboard</strong>
+      <button onclick="logout()">ዝጋ (Logout)</button>
+    </div>
+    <form id="pForm">
+      <input type="text" id="tAm" required placeholder="የፕሮጀክቱ ስም (በአማርኛ)">
+      <input type="text" id="tEn" required placeholder="Project Title (English)">
+      <textarea id="dAm" required placeholder="መግለጫ (በአማርኛ)"></textarea>
+      <textarea id="dEn" required placeholder="Description (English)"></textarea>
+      <input type="url" id="pUrl" placeholder="ሊንክ (https://... - አማራጭ)">
+      <button type="submit" class="btn-p">+ ፕሮጀክት ጨምር</button>
+    </form>
+  </div>
 
-        <div class="hero">
-            <h1>
-                <span class="lang-am">ዮሐንስ ሞሴ</span>
-                <span class="lang-en">Yohannes Mosse</span>
-            </h1>
-            <p class="subtitle">
-                <span class="lang-am">የአይሲቲ ባለሙያ (ICT Expert) እና ሶፍትዌር አልሚ (App & Web Developer)</span>
-                <span class="lang-en">ICT Expert & Software Developer (App & Web)</span>
-            </p>
-            <a href="#contact" class="btn-primary">
-                <span class="lang-am">ያግኙኝ</span>
-                <span class="lang-en">Contact Me</span>
-            </a>
-        </div>
+  <div class="card hero">
+    <h1><span class="am">ዮሐንስ ሞሴ</span><span class="en">Yohannes Mosse</span></h1>
+    <p style="color:var(--mut);margin-bottom:15px"><span class="am">የአይሲቲ ባለሙያ እና ሶፍትዌር አልሚ</span><span class="en">ICT Expert & App/Web Developer</span></p>
+    <a href="#contact" class="btn-p"><span class="am">ያግኙኝ</span><span class="en">Contact Me</span></a>
+  </div>
 
-        <section id="about">
-            <h2 class="section-title">
-                <span class="lang-am">ስለ እኔ</span>
-                <span class="lang-en">About Me</span>
-            </h2>
-            <div class="card">
-                <p class="lang-am">
-                    ሰላም! እኔ ዮሐንስ ሞሴ እባላለሁ። በትምህርት ዘርፍ የአይሲቲ (ICT) ባለሙያ ስሆን፣ በተጨማሪም በአካውንቲንግ (Accounting) እውቀትና ልምድ አለኝ። ቴክኖሎጂን በመጠቀም የትምህርት ቤቶችን፣ የመስሪያ ቤቶችን እና የንግድ ተቋማትን አሰራር የሚያቀሉ ዘመናዊ ዌብሳይቶችን፣ ዳታቤዞችን እና የሞባይል አፕሊኬሽኖችን እሰራለሁ።
-                </p>
-                <p class="lang-en">
-                    Hello! My name is Yohannes Mosse. I am an ICT Expert in the education sector with an additional background in Accounting. I specialize in building modern websites, database systems, and mobile applications that simplify workflows for schools, offices, and businesses.
-                </p>
-            </div>
-        </section>
+  <h2><span class="am">ስለ እኔ</span><span class="en">About Me</span></h2>
+  <div class="card">
+    <p class="am">ሰላም! እኔ ዮሐንስ ሞሴ እባላለሁ። በትምህርት ዘርፍ የአይሲቲ (ICT) ባለሙያ እና በአካውንቲንግ ልምድ ያለኝ ባለሙያ ስሆን፣ ዘመናዊ ዌብሳይቶችን፣ ዳታቤዞችን እና የሞባይል አፕሊኬሽኖችን እሰራለሁ።</p>
+    <p class="en">Hello! I am Yohannes Mosse, an ICT Expert in the education sector with an Accounting background, specializing in building modern websites, databases, and mobile apps.</p>
+  </div>
 
-        <section id="projects">
-            <h2 class="section-title">
-                <span class="lang-am">የሰራኋቸው ፕሮጀክቶች</span>
-                <span class="lang-en">Featured Projects</span>
-            </h2>
-            <div class="grid" id="projectsGrid"></div>
-        </section>
+  <h2><span class="am">የሰራኋቸው ፕሮጀክቶች</span><span class="en">Projects</span></h2>
+  <div class="grid" id="pGrid"></div>
 
-        <section id="skills">
-            <h2 class="section-title">
-                <span class="lang-am">ክህሎቶች</span>
-                <span class="lang-en">Skills</span>
-            </h2>
-            <div class="card">
-                <span class="skill-tag">Web Development (HTML, CSS, JS)</span>
-                <span class="skill-tag">Android App Development</span>
-                <span class="skill-tag">ICT System Administration</span>
-                <span class="skill-tag">Database Management</span>
-                <span class="skill-tag">Accounting & Finance</span>
-                <span class="skill-tag">Network Troubleshooting</span>
-            </div>
-        </section>
+  <h2><span class="am">ክህሎቶች</span><span class="en">Skills</span></h2>
+  <div class="card">
+    <span class="tag">Web Development</span><span class="tag">Android Apps</span>
+    <span class="tag">ICT Administration</span><span class="tag">Accounting & Finance</span>
+  </div>
 
-        <section id="contact">
-            <h2 class="section-title">
-                <span class="lang-am">መገኛ አድራሻ</span>
-                <span class="lang-en">Contact Information</span>
-            </h2>
-            <div class="card">
-                <div class="contact-item"><span>📞</span><a href="tel:+251921175244">0921175244</a></div>
+  <h2 id="contact"><span class="am">መገኛ አድራሻ</span><span class="en">Contact</span></h2>
+  <div class="card">
+    <p>📞 <a href="tel:+251921175244" style="color:var(--pri)">0921175244</a></p>
+    <p>✉️ <a href="mailto:yohannismosse305@gmail.com" style="color:var(--pri)">yohannismosse305@gmail.com</a></p>
+    <p>✈️ <a href="https://t.me" target="_blank" style="color:var(--pri)">@EthioSmartStoreET</a></p>
+  </div>
+
+  <p style="text-align:center;color:var(--mut);font-size:.85rem;margin-top:20px">
+    © 2026 Yohannes Mosse | <a href="javascript:void(0)" onclick="login()" style="color:var(--pri)">⚙️ Admin</a>
+  </p>
+</div>
+
+<script>
+let adm=false;
+const def=[
+  {tAm:"የተማሪዎች ቁጥጥር ሲስተም",tEn:"Smart School Attendance System",dAm:"የተማሪዎችን መገኘትና ውጤት በSMS ለወላጆች የሚልክ ሲስተም።",dEn:"Automated attendance and grade SMS system for schools.",url:""},
+  {tAm:"የመምሪያ ዲጂታል ፖርታል",tEn:"Education Office Portal",dAm:"የትምህርት መረጃዎችን በዲጂታል መንገድ የሚያደራጅ ዌብሳይት።",dEn:"Digital data management portal for education offices.",url:""}
+];
+const getP=()=>JSON.parse(localStorage.getItem('ym_p'))||def;
+function render(){
+  const g=document.getElementById('pGrid');g.innerHTML='';
+  getP().forEach((p,i)=>{
+    g.innerHTML+=`<div class="card"><h3 style="color:var(--pri)"><span class="am">${p.tAm}</span><span class="en">${p.tEn}</span></h3><p class="am">${p.dAm}</p><p class="en">${p.dEn}</p>${p.url?`<a href="${p.url}" target="_blank" style="color:var(--pri);display:block;margin-top:8px">View →</a>`:''}${adm?`<button class="btn-d" onclick="del(${i})">🗑️ አጥፋ</button>`:''}</div>`;
+  });
+}
+document.getElementById('pForm').onsubmit=e=>{
+  e.preventDefault();const p=getP();
+  p.unshift({tAm:tAm.value,tEn:tEn.value,dAm:dAm.value,dEn:dEn.value,url:pUrl.value});
+  localStorage.setItem('ym_p',JSON.stringify(p));e.target.reset();render();alert('ተመዝግቧል!');
+};
+function del(i){if(confirm('ይጥፋ?')){const p=getP();p.splice(i,1);localStorage.setItem('ym_p',JSON.stringify(p));render();}}
+function login(){if(prompt('Password:')==='1234'){adm=true;dash.style.display='block';window.scrollTo(0,0);render();}else alert('ስህተት!');}
+function logout(){adm=false;dash.style.display='none';render();}
+function tLang(){document.body.classList.toggle('eng');lBtn.textContent=document.body.classList.contains('eng')?'አማርኛ':'English';}
+function tTheme(){const h=document.documentElement;if(h.getAttribute('data-theme')==='dark'){h.removeAttribute('data-theme');tBtn.textContent='🌙 Dark';}else{h.setAttribute('data-theme','dark');tBtn.textContent='☀️ Light';}}
+render();
+</script>
+</body>
+</html>
