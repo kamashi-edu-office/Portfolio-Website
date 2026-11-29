@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yohannes Mosse | ዮሐንስ ሞሴ - Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-hover: #0284c7;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        button.toggle-btn {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        button.toggle-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .hero p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background-color: var(--bg-color);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin: 5px 5px 5px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .lang-en { display: none; }
+        body.english .lang-am { display: none; }
+        body.english .lang-en { display: block; }
+        body.english span.lang-en { display: inline; }
+        span.lang-am { display: inline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">YM.</div>
+        <div class="controls">
+            <button class="toggle-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+            <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>
+                <span class="lang-am">ዮሐንስ ሞሴ</span>
+                <span class="lang-en">Yohannes Mosse</span>
+            </h1>
+            <p class="subtitle">
+                <span class="lang-am">የአይሲቲ ባለሙያ (ICT Expert) እና ሶፍትዌር አልሚ (App & Web Developer)</span>
+                <span class="lang-en">ICT Expert & Software Developer (App & Web)</span>
+            </p>
+            <a href="#contact" class="btn-primary">
+                <span class="lang-am">ያግኙኝ</span>
+                <span class="lang-en">Contact Me</span>
+            </a>
+        </div>
+
+        <section id="about">
+            <h2 class="section-title">
+                <span class="lang-am">ስለ እኔ</span>
+                <span class="lang-en">About Me</span>
+            </h2>
+            <div class="card">
+                <p class="lang-am">
+                    ሰላም! እኔ ዮሐንስ ሞሴ እባላለሁ። በትምህርት ዘርፍ የአይሲቲ (ICT) ባለሙያ ስሆን፣ በተጨማሪም በአካውንቲንግ (Accounting) እውቀትና ልምድ አለኝ። ቴክኖሎጂን በመጠቀም የትምህርት ቤቶችን፣ የመስሪያ ቤቶችን እና የንግድ ተቋማትን አሰራር የሚያቀሉ ዘመናዊ ዌብሳይቶችን፣ ዳታቤዞችን እና የሞባይል አፕሊኬሽኖችን እሰራለሁ።
+                </p>
+                <p class="lang-en">
+                    Hello! My name is Yohannes Mosse. I am an ICT Expert in the education sector with an additional background in Accounting. I specialize in building modern websites, database systems, and mobile applications that simplify workflows for schools, offices, and businesses.
+                </p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">
+                <span class="lang-am">የሰራኋቸው ፕሮጀክቶች</span>
+                <span class="lang-en">Featured Projects</span>
+            </h2>
+            <div class="grid">
+                <div class="card project-card">
+                    <h3>
+                        <span class="lang-am">የተማሪዎች ቁጥጥር እና ውጤት ሲስተም</span>
+                        <span class="lang-en">Smart School Attendance & SMS System</span>
+                    </h3>
+                    <p class="lang-am">የተማሪዎችን የዕለት ተዕለት መገኘት እና የፈተና ውጤት በቀጥታ ለወላጆች በ SMS መልዕክት የሚልክ ዘመናዊ ሲስተም።</p>
+                    <p class="lang-en">An automated system that tracks student attendance and exam grades, sending instant SMS updates to parents.</p>
+                </div>
+
+                <div class="card project-card">
+                    <h3>
+                        <span class="lang-am">የመምሪያ ዲጂታል ፖርታል</span>
+                        <span class="lang-en">Education Office Digital Portal</span>
+                    </h3>
+                    <p class="lang-am">ለትምህርት መምሪያዎች መረጃን በዲጂታል መንገድ ለማደራጀት እና ሪፖርቶችን በፍጥነት ለመለዋወጥ የተዘጋጀ ድረ-ገጽ።</p>
+                    <p class="lang-en">A centralized web portal designed for education offices to manage data digitally and streamline reporting.</p>
+                </div>
+
+                <div class="card project-card">
+                    <h3>
+                        <span class="lang-am">የሞባይል አፕሊኬሽኖች</span>
+                        <span class="lang-en">Android Mobile Applications</span>
+                    </h3>
+                    <p class="lang-am">ለተለያዩ አገልግሎቶች የሚውሉ ፈጣን እና ለአጠቃቀም ቀላል የሆኑ የአንድሮይድ ሞባይል አፕሊኬሽኖች።</p>
+                    <p class="lang-en">Fast, user-friendly Android mobile applications built for various community and business needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">
+                <span class="lang-am">ክህሎቶች</span>
+                <span class="lang-en">Skills</span>
+            </h2>
+            <div class="card">
+                <span class="skill-tag">Web Development (HTML, CSS, JS)</span>
+                <span class="skill-tag">Android App Development</span>
+                <span class="skill-tag">ICT System Administration</span>
+                <span class="skill-tag">Database Management</span>
+                <span class="skill-tag">Accounting & Finance</span>
+                <span class="skill-tag">Network Troubleshooting</span>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">
+                <span class="lang-am">መገኛ አድራሻ</span>
+                <span class="lang-en">Contact Information</span>
+            </h2>
+            <div class="card">
